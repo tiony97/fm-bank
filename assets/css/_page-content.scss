@@ -391,6 +391,21 @@ section {
   height: 100vh;
 }
 
+.open-hero {
+  .store-btns {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    a {
+      img {
+        height: 40px;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+  }
+}
+
 .currency-marquee {
   position: relative;
   display: flex;
@@ -4888,6 +4903,17 @@ section {
 
       .cta-btns {
         flex-wrap: wrap;
+      }
+    }
+  }
+
+  .open-hero {
+    .store-btns {
+      display: flex;
+      a {
+        img {
+          height: 30px;
+        }
       }
     }
   }

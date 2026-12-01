@@ -146,7 +146,7 @@ input:focus-visible {
   &--queen {
     color: $white;
     background: $queen-secondary;
-
+    border-color: $queen-secondary;
     &:hover {
       background: $white;
       color: $primary;
@@ -197,6 +197,17 @@ input:focus-visible {
     &:hover {
       color: $queen-secondary;
       text-decoration: none;
+    }
+  }
+
+  &--queen-secondary {
+    color: $white;
+    background: $queen-secondary;
+    border-color: $queen-secondary;
+    &:hover {
+      background: $white;
+      color: $queen-secondary;
+      border-color: $white;
     }
   }
 

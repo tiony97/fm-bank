@@ -2716,6 +2716,81 @@ $(function () {
 });
 
 // =========================================
+// NETWORKING SECTION MODALS
+// =========================================
+$(function () {
+  // 1. Open "Looking for Suppliers" Modal
+  $("#openSupplierModal").on("click", function (e) {
+    e.preventDefault();
+    const $modal = $("#supplierModal");
+
+    // Reset to form view
+    $modal.find(".modal-view").removeClass("active");
+    $modal.find(".modal-form-view").addClass("active");
+    $modal.find("form")[0].reset();
+
+    $modal.addClass("is-open");
+    $("body").css("overflow", "hidden");
+  });
+
+  // 2. Open "Express Interest" Modal
+  $(".express-interest-btn").on("click", function (e) {
+    e.preventDefault();
+    const $modal = $("#expressInterestModal");
+
+    // Reset to form view
+    $modal.find(".modal-view").removeClass("active");
+    $modal.find(".modal-form-view").addClass("active");
+    $modal.find("form")[0].reset();
+
+    // Optional: You can extract data from the clicked row here to populate the modal details dynamically
+    // Example:
+    // const rowData = $(this).closest("tr").find("td").map(function() { return $(this).text(); }).get();
+    // $modal.find(".detail-value").eq(0).text(rowData[0]); // Opportunity
+    // $modal.find(".detail-value").eq(1).text(rowData[1]); // Buyer
+    // etc...
+
+    $modal.addClass("is-open");
+    $("body").css("overflow", "hidden");
+  });
+
+  // 3. Close Modals
+  function closeModal($modal) {
+    $modal.removeClass("is-open");
+    $("body").css("overflow", "");
+  }
+
+  // Close on overlay click or close button click
+  $(".opportunity-modal").on("click", ".modal-overlay", function () {
+    closeModal($(this).closest(".opportunity-modal"));
+  });
+
+  // Close on Escape key
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape") {
+      $(".opportunity-modal.is-open").each(function () {
+        closeModal($(this));
+      });
+    }
+  });
+
+  // 4. Handle Form Submissions (Simulate success)
+  $(".opportunity-modal .opportunity-form").on("submit", function (e) {
+    e.preventDefault(); // Prevent actual submission for demo purposes
+
+    // Get the parent modal container
+    const $modal = $(this).closest(".opportunity-modal");
+
+    // Switch to success view
+    $modal.find(".modal-view").removeClass("active");
+    $modal.find(".modal-success-view").addClass("active");
+
+    // Optional: Add a slight scroll to top of modal on success
+    $modal.find(".modal-view.active").scrollTop(0);
+  });
+});
+
+// =========================================
 // CALCULATOR MODALS LOGIC
 // =========================================
 $(function () {
