@@ -210,7 +210,7 @@
       select {
         width: 100%;
         padding: 12px 16px;
-        background: rgba($white, 0.1);
+        background: transparent;
         border: 1px solid rgba($white, 0.3);
         border-radius: 50px;
         color: $white;
@@ -230,6 +230,17 @@
         }
       }
 
+      .custom-select {
+        .select-trigger {
+          border: 1px solid rgba($white, 0.3);
+          height: 44px;
+          border-radius: 50px;
+          font-size: 14px;
+          background: transparent;
+          color: $white;
+          outline: none;
+        }
+      }
       select {
         appearance: none;
         background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
@@ -457,7 +468,17 @@
                   border-color: $queen-primary;
                 }
               }
-
+              .custom-select {
+                .select-trigger {
+                  border: 1px solid #08122237;
+                  height: 50px;
+                  border-radius: 24px;
+                  font-size: 15px;
+                  font-weight: 400;
+                  color: $black;
+                  outline: none;
+                }
+              }
               select {
                 appearance: none;
                 background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");

@@ -20,6 +20,242 @@
 }
 
 /* =========================================
+   UNIVERSAL CUSTOM SELECT COMPONENT
+========================================= */
+.custom-select {
+  position: relative;
+  user-select: none;
+  min-width: 150px;
+  width: 100%; // Allows it to stretch inside form grids
+  font-family: inherit;
+
+  /* Trigger */
+  .select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid #0812221f;
+    border-radius: 24px;
+    background: #fff; // Default background
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 400;
+    color: #081222;
+    transition: border-color 0.2s ease;
+
+    i {
+      font-size: 12px;
+      color: #081222;
+      transition: transform 0.3s ease;
+    }
+
+    &.active i {
+      transform: rotate(180deg);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: #9b51e0; // Update to your $primary or $queen-primary variable
+    }
+  }
+
+  /* Dropdown */
+  .select-dropdown {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    min-width: 220px;
+    background: #fff;
+    border: 1px solid #0812221f;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    overflow: hidden;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  /* Options List */
+  .options-list {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+  }
+
+  /* Option Item */
+  .option-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #081222;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: #f4f4f7;
+    }
+
+    .checkbox {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      flex-shrink: 0;
+      position: relative;
+
+      .check-icon {
+        display: none;
+        font-size: 10px;
+        color: #fff;
+        line-height: 1;
+      }
+      svg.check-icon {
+        display: none;
+        width: 10px;
+        height: 10px;
+        fill: #fff;
+      }
+    }
+
+    &.selected {
+      background: rgba(155, 81, 224, 0.05); // Update to your $queen-primary
+      font-weight: 500;
+
+      .checkbox {
+        background: #9b51e0; // Update to your $queen-primary
+        border-color: #9b51e0;
+
+        .check-icon,
+        svg.check-icon {
+          display: inline-block;
+        }
+      }
+    }
+
+    &.hidden {
+      display: none;
+    }
+  }
+
+  /* Search Wrapper (for Year dropdown) */
+  .search-year-wrapper {
+    padding: 10px 10px 0 10px;
+
+    .search-year-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 12px;
+      border: 1px solid #0812221f;
+      border-radius: 20px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+
+      &:focus {
+        border-color: #9b51e0; // Update to your $queen-primary
+      }
+    }
+  }
+}
+
+/* =========================================
+   SEARCH FILTER WRAPPER (Layout Only)
+========================================= */
+.search-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.5em;
+
+  .search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid #0812221f;
+    border-radius: 24px;
+
+    span {
+      font-size: 15px;
+      color: #081222;
+    }
+    input {
+      height: 100%;
+      width: 250px;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-size: 16px;
+      color: #081222;
+      &::placeholder {
+        font-size: 16px;
+        color: #081222;
+      }
+    }
+  }
+
+  .sort-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    p {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .sort-items {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      // Give the filter selects a specific background to match your original UI
+      .custom-select .select-trigger {
+        background: #f4f4f7;
+        height: 40px;
+      }
+    }
+
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+}
+
+/* =========================================
    FAMILY BANK TABS SECTION (E.G. DIASPORA AGENTS)
 ========================================= */
 .fm-tabs-section {

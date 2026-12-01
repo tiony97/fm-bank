@@ -2715,6 +2715,148 @@ $(function () {
   });
 });
 
+// ================= UNIVERSAL CUSTOM SELECT COMPONENT =================
+$(function () {
+  // 1. Inject FA Check Icons into Checkboxes (Global)
+  $(".custom-select .option-item .checkbox").each(function () {
+    if (!$(this).find(".check-icon").length) {
+      $(this).append('<i class="fa-solid fa-check check-icon"></i>');
+    }
+  });
+
+  // 2. Toggle Dropdown Open/Close (Event Delegation)
+  $(document).on("click", ".custom-select .select-trigger", function (e) {
+    e.stopPropagation();
+
+    const $parent = $(this).closest(".custom-select");
+    const $dropdown = $parent.find(".select-dropdown");
+    const $trigger = $(this);
+
+    // Close all other custom dropdowns on the page
+    $(".custom-select")
+      .not($parent)
+      .find(".select-dropdown")
+      .removeClass("open");
+    $(".custom-select")
+      .not($parent)
+      .find(".select-trigger")
+      .removeClass("active");
+
+    // Toggle current
+    $dropdown.toggleClass("open");
+    $trigger.toggleClass("active");
+
+    // Auto-focus search input if it exists
+    if (
+      $dropdown.hasClass("open") &&
+      $dropdown.find(".search-year-input").length
+    ) {
+      $dropdown.find(".search-year-input").trigger("focus");
+    }
+  });
+
+  // 3. Close Custom Dropdowns when clicking outside
+  $(document).on("click.customDropdown", function (e) {
+    if (!$(e.target).closest(".custom-select").length) {
+      $(".custom-select .select-dropdown").removeClass("open");
+      $(".custom-select .select-trigger").removeClass("active");
+    }
+  });
+
+  // Prevent close when clicking inside the dropdown
+  $(document).on("click", ".custom-select .select-dropdown", function (e) {
+    e.stopPropagation();
+  });
+
+  // 4. Handle Option Selection
+  $(document).on("click", ".custom-select .option-item", function () {
+    const $item = $(this);
+    const $parent = $item.closest(".custom-select");
+    const $triggerText = $parent.find(".selected-text");
+    const selectName = $parent.data("name");
+    const itemValue = $item.data("value");
+
+    // Special Logic for "All" category
+    if (selectName === "category" && itemValue === "All") {
+      const isAllSelected = $item.hasClass("selected");
+
+      if (!isAllSelected) {
+        $parent.find(".option-item").removeClass("selected");
+        $item.addClass("selected");
+      } else {
+        $item.removeClass("selected");
+      }
+    } else {
+      // Standard Toggle Logic
+      $item.toggleClass("selected");
+
+      // If a specific category is selected, deselect "All"
+      if (selectName === "category") {
+        $parent.find('.option-item[data-value="All"]').removeClass("selected");
+      }
+    }
+
+    // Update trigger text based on selections
+    const selectedValues = $parent
+      .find(".option-item.selected")
+      .map(function () {
+        return $(this).data("value");
+      })
+      .get();
+
+    if (selectedValues.length === 0) {
+      if (selectName === "category") $triggerText.text("Category");
+      if (selectName === "date") $triggerText.text("Date");
+      if (selectName === "year") $triggerText.text("Period");
+      if (selectName === "country") $triggerText.text("Country");
+      // Default fallback
+      if (!$triggerText.text() || $triggerText.text() === "") {
+        $triggerText.text("Select...");
+      }
+    } else if (selectedValues.length === 1) {
+      $triggerText.text(selectedValues[0]);
+    } else {
+      $triggerText.text(`${selectedValues.length} Selected`);
+    }
+  });
+
+  // 5. Year Search Filtering
+  $(document).on("input", ".search-year-input", function () {
+    const query = $(this).val().toLowerCase().trim();
+    const $options = $(this)
+      .closest(".select-dropdown")
+      .find(".year-options .option-item");
+
+    $options.each(function () {
+      const text = $(this).text().toLowerCase();
+      if (text.includes(query)) {
+        $(this).removeClass("hidden");
+      } else {
+        $(this).addClass("hidden");
+      }
+    });
+  });
+
+  // 6. Clear Filters Button (Scoped to specific instances if needed)
+  $(document).on("click", "#clear-filters", function () {
+    // Find the closest wrapper that contains the filters (optional, but safer)
+    // For this example, we'll just clear all custom selects on the page
+    $(".custom-select .option-item").removeClass("selected");
+
+    $(".custom-select .selected-text").each(function () {
+      const name = $(this).closest(".custom-select").data("name");
+      if (name === "category") $(this).text("Category");
+      if (name === "date") $(this).text("Date");
+      if (name === "year") $(this).text("Period");
+    });
+
+    $(".search-year-input").val("").trigger("input");
+
+    // Reset external search input if it exists
+    $("#search").val("");
+  });
+});
+
 // =========================================
 // NETWORKING SECTION MODALS
 // =========================================

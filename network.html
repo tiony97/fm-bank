@@ -727,15 +727,29 @@
                     <div class="form-group">
                       <input type="tel" placeholder="Phone number" />
                     </div>
+                    <!--Custom Select-->
                     <div class="form-group">
-                      <select>
-                        <option value="" disabled selected hidden>
-                          Describe your walking
-                        </option>
-                        <option value="beginner">Beginner</option>
-                        <option value="intermediate">Intermediate</option>
-                        <option value="advanced">Advanced</option>
-                      </select>
+                      <div class="custom-select" data-name="walking">
+                        <div class="select-trigger" tabindex="0">
+                          <span class="selected-text"
+                            >Describe your walking</span
+                          >
+                          <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="select-dropdown">
+                          <ul class="options-list">
+                            <li class="option-item" data-value="Beginner">
+                              <span class="checkbox"></span> Beginner
+                            </li>
+                            <li class="option-item" data-value="Intermediate">
+                              <span class="checkbox"></span> Intermediate
+                            </li>
+                            <li class="option-item" data-value="Advanced">
+                              <span class="checkbox"></span> Advanced
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
                     </div>
                     <div class="form-group full-width">
                       <textarea

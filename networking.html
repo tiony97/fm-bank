@@ -1145,11 +1145,22 @@
                   </div>
                   <div class="form-group">
                     <label>Can You Fulfil the Full Order</label>
-                    <select>
-                      <option value="">Select</option>
-                      <option value="yes">Yes</option>
-                      <option value="no">No</option>
-                    </select>
+                    <div class="custom-select" data-name="fulfil_order">
+                      <div class="select-trigger" tabindex="0">
+                        <span class="selected-text">Select</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                      </div>
+                      <div class="select-dropdown">
+                        <ul class="options-list">
+                          <li class="option-item" data-value="Yes">
+                            <span class="checkbox"></span> Yes
+                          </li>
+                          <li class="option-item" data-value="No">
+                            <span class="checkbox"></span> No
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                   <div class="form-group">
                     <label>Indicate a Number if No</label>
