@@ -13736,6 +13736,134 @@ section .intro-left * {
     grid-column: span 1;
   }
 }
+/* =========================================
+   UNIVERSAL ACCORDION SECTION
+========================================= */
+.fm-accordion-section {
+  padding: 80px 0;
+  background-color: #fff;
+}
+.fm-accordion-section .accordion-layout {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 60px;
+  align-items: start;
+  /* ---------- Left Column: Header ---------- */
+}
+.fm-accordion-section .accordion-layout .section-header-col .section-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #202020;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+.fm-accordion-section .accordion-layout .section-header-col .section-desc {
+  font-size: 16px;
+  color: #202020;
+  line-height: 1.6;
+}
+.fm-accordion-section .accordion-layout {
+  /* ---------- Right Column: Accordion ---------- */
+}
+.fm-accordion-section .accordion-layout .accordion-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fm-accordion-section .accordion-layout {
+  /* Accordion Item */
+}
+.fm-accordion-section .accordion-layout .accordion-item {
+  background-color: #f4f4f7;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+  /* Header / Trigger */
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-header .accordion-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #202020;
+  transition: color 0.3s ease;
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-header .accordion-icon {
+  font-size: 15px;
+  color: #202020;
+  transition: transform 0.3s ease;
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-header:hover .accordion-title {
+  color: #2a5caa;
+}
+.fm-accordion-section .accordion-layout .accordion-item {
+  /* Content Area */
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease-out;
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-content .content-inner {
+  padding: 0 24px 24px 24px;
+}
+.fm-accordion-section .accordion-layout .accordion-item .accordion-content .content-inner p {
+  font-size: 16px;
+  color: #202020;
+  line-height: 1.6;
+  margin: 0;
+}
+.fm-accordion-section .accordion-layout .accordion-item {
+  /* Active State */
+}
+.fm-accordion-section .accordion-layout .accordion-item.active .accordion-header .accordion-icon {
+  transform: rotate(180deg);
+}
+.fm-accordion-section {
+  /* =========================================
+     RESPONSIVE
+  ========================================= */
+}
+@media (max-width: 992px) {
+  .fm-accordion-section {
+    padding: 60px 0;
+  }
+  .fm-accordion-section .accordion-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .fm-accordion-section .accordion-layout .section-header-col {
+    max-width: 600px;
+  }
+}
+@media (max-width: 768px) {
+  .fm-accordion-section {
+    padding: 40px 0;
+  }
+  .fm-accordion-section .accordion-layout .section-header-col .section-title {
+    font-size: 28px;
+  }
+  .fm-accordion-section .accordion-layout .accordion-item .accordion-header {
+    padding: 16px 20px;
+  }
+  .fm-accordion-section .accordion-layout .accordion-item .accordion-header .accordion-title {
+    font-size: 16px;
+  }
+  .fm-accordion-section .accordion-layout .accordion-item .accordion-content .content-inner {
+    padding: 0 20px 20px 20px;
+  }
+}
+
 .quick-dock {
   position: fixed;
   top: 10em;

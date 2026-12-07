@@ -1,0 +1,144 @@
+@use "settings" as *;
+
+/* =========================================
+   UNIVERSAL ACCORDION SECTION
+========================================= */
+.fm-accordion-section {
+  padding: 80px 0;
+  background-color: #fff;
+
+  .accordion-layout {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 60px;
+    align-items: start;
+
+    /* ---------- Left Column: Header ---------- */
+    .section-header-col {
+      .section-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: $black;
+        margin-bottom: 16px;
+        line-height: 1.2;
+      }
+
+      .section-desc {
+        font-size: 16px;
+        color: $black;
+        line-height: 1.6;
+      }
+    }
+
+    /* ---------- Right Column: Accordion ---------- */
+    .accordion-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Accordion Item */
+    .accordion-item {
+      background-color: #f4f4f7;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: background-color 0.3s ease;
+
+      /* Header / Trigger */
+      .accordion-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        text-align: left;
+        outline: none;
+
+        .accordion-title {
+          font-size: 22px;
+          font-weight: 700;
+          color: $black;
+          transition: color 0.3s ease;
+        }
+
+        .accordion-icon {
+          font-size: 15px;
+          color: $black;
+          transition: transform 0.3s ease;
+        }
+
+        &:hover .accordion-title {
+          color: $primary-dark;
+        }
+      }
+
+      /* Content Area */
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease-out;
+
+        .content-inner {
+          padding: 0 24px 24px 24px;
+
+          p {
+            font-size: 16px;
+            color: $black;
+            line-height: 1.6;
+            margin: 0;
+          }
+        }
+      }
+
+      /* Active State */
+      &.active {
+        .accordion-header .accordion-icon {
+          transform: rotate(180deg);
+        }
+      }
+    }
+  }
+
+  /* =========================================
+     RESPONSIVE
+  ========================================= */
+  @media (max-width: 992px) {
+    padding: 60px 0;
+
+    .accordion-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+
+      .section-header-col {
+        max-width: 600px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 40px 0;
+
+    .accordion-layout {
+      .section-header-col .section-title {
+        font-size: 28px;
+      }
+
+      .accordion-item {
+        .accordion-header {
+          padding: 16px 20px;
+
+          .accordion-title {
+            font-size: 16px;
+          }
+        }
+
+        .accordion-content .content-inner {
+          padding: 0 20px 20px 20px;
+        }
+      }
+    }
+  }
+}

@@ -3352,3 +3352,57 @@ $(function () {
     );
   });
 });
+
+// =========================================
+// UNIVERSAL ACCORDION LOGIC
+// =========================================
+$(function () {
+  // Use event delegation on the document so it works for dynamically added accordions too
+  $(document).on(
+    "click",
+    ".fm-accordion-section .accordion-header",
+    function (e) {
+      e.preventDefault();
+
+      const $header = $(this);
+      const $item = $header.closest(".accordion-item");
+      const $content = $item.find(".accordion-content");
+      const $section = $item.closest(".fm-accordion-section");
+      const isActive = $item.hasClass("active");
+
+      // 1. Close all other items in this specific section (Accordion behavior)
+      $section.find(".accordion-item").not($item).removeClass("active");
+      $section.find(".accordion-content").not($content).css("max-height", 0);
+      $section
+        .find(".accordion-header")
+        .not($header)
+        .attr("aria-expanded", "false");
+
+      // 2. Toggle the clicked item
+      if (isActive) {
+        // Close it
+        $item.removeClass("active");
+        $content.css("max-height", 0);
+        $header.attr("aria-expanded", "false");
+      } else {
+        // Open it
+        $item.addClass("active");
+
+        // Calculate the exact height of the inner content for a smooth CSS transition
+        const scrollHeight = $content.find(".content-inner").outerHeight();
+        $content.css("max-height", scrollHeight + "px");
+
+        $header.attr("aria-expanded", "true");
+      }
+    },
+  );
+
+  // Optional: Recalculate open accordion heights on window resize to prevent clipping
+  $(window).on("resize", function () {
+    $(".fm-accordion-section .accordion-item.active").each(function () {
+      const $content = $(this).find(".accordion-content");
+      const scrollHeight = $content.find(".content-inner").outerHeight();
+      $content.css("max-height", scrollHeight + "px");
+    });
+  });
+});
