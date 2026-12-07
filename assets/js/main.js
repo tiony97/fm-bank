@@ -1708,89 +1708,6 @@ $(function () {
     );
   });
 
-  // ================= TREASURY MONEY MARKET CALCULATOR =================
-
-  const $calcForm = $("#interest-calc-form");
-  const $calcSubmitBtn = $("#calc-submit-btn");
-  const $calcFormView = $("#calc-form-view");
-  const $calcResultsView = $("#calc-results-view");
-  const $calcBackBtn = $("#calc-back-btn");
-
-  // 1. Enable/Disable Submit Button
-  function checkCalcFormValidity() {
-    const currency = $("#calc-currency").val();
-    const principal = $("#calc-principal").val();
-    const rate = $("#calc-rate").val();
-    const tenor = $("#calc-tenor").val();
-
-    if (
-      currency &&
-      principal &&
-      parseFloat(principal) > 0 &&
-      rate &&
-      parseFloat(rate) >= 0 &&
-      tenor &&
-      parseInt(tenor) > 0
-    ) {
-      $calcSubmitBtn.prop("disabled", false);
-    } else {
-      $calcSubmitBtn.prop("disabled", true);
-    }
-  }
-
-  // Listen for live changes on all inputs/selects inside the calculator
-  $calcForm.on("input change", "input, select", function () {
-    checkCalcFormValidity();
-  });
-
-  // 2. Handle Form Submit & Calculate
-  $calcForm.on("submit", function (e) {
-    e.preventDefault();
-
-    const currency = $("#calc-currency").val();
-    const principal = parseFloat($("#calc-principal").val());
-    const rate = parseFloat($("#calc-rate").val());
-    const tenor = parseInt($("#calc-tenor").val());
-
-    // Simple calculation formula: (Principal * Rate% * Days) / 365
-    const grossInterest = (principal * (rate / 100) * tenor) / 365;
-
-    // Assuming standard 15% Withholding Tax (WRH) on interest
-    const wrhTax = grossInterest * 0.15;
-    const netInterest = grossInterest - wrhTax;
-
-    // Format outputs
-    const formatCurrency = (num) => {
-      return (
-        currency +
-        " " +
-        num.toLocaleString("en-US", {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-      );
-    };
-
-    // Inject results into DOM
-    $("#res-gross").text(formatCurrency(grossInterest));
-    $("#res-tax").text(formatCurrency(wrhTax));
-    $("#res-net").text(formatCurrency(netInterest));
-
-    // Toggle Views
-    $calcFormView.hide();
-    $calcResultsView.fadeIn(300);
-  });
-
-  // 3. Handle Back Button
-  $calcBackBtn.on("click", function () {
-    $calcResultsView.hide();
-    $calcFormView.fadeIn(300);
-
-    // Optional: Reset form on back
-    // $calcForm[0].reset();
-    // $calcSubmitBtn.prop("disabled", true);
-  });
-
   // ================= MARKET INFORMATION FILTERS =================
 
   // 1. Inject Check Icons
@@ -3404,5 +3321,101 @@ $(function () {
       const scrollHeight = $content.find(".content-inner").outerHeight();
       $content.css("max-height", scrollHeight + "px");
     });
+  });
+});
+
+$(document).ready(function () {
+  // --- Interest Calculator Modal Logic ---
+  const $modal = $("#interest-calc-modal");
+  const $openModalBtn = $("#open-calc-modal");
+  const $closeModalBtn = $modal.find(".modal-close");
+  const $formView = $("#calc-form-view");
+  const $resultsView = $("#calc-results-view");
+  const $calcForm = $("#interest-calc-form");
+  const $submitBtn = $("#calc-submit-btn");
+  const $backBtn = $("#calc-back-btn");
+
+  // Inputs
+  const $inputs = $("#calc-currency, #calc-principal, #calc-rate, #calc-tenor");
+
+  // Open Modal
+  $openModalBtn.on("click", function (e) {
+    e.preventDefault();
+    $modal.addClass("active");
+    // Reset to form view
+    $formView.show();
+    $resultsView.hide();
+    $calcForm[0].reset();
+    $submitBtn.prop("disabled", true);
+  });
+
+  // Close Modal function
+  function closeModal() {
+    $modal.removeClass("active");
+  }
+
+  $closeModalBtn.on("click", closeModal);
+
+  // Close when clicking outside the modal container
+  $modal.on("click", function (e) {
+    if ($(e.target).is($modal)) {
+      closeModal();
+    }
+  });
+
+  // Enable/Disable Submit Button based on inputs
+  $inputs.on("input change", function () {
+    let allFilled = true;
+    $inputs.each(function () {
+      if ($(this).val().trim() === "") {
+        allFilled = false;
+        return false; // Break out of .each() loop
+      }
+    });
+    $submitBtn.prop("disabled", !allFilled);
+  });
+
+  // Handle Form Submission
+  $calcForm.on("submit", function (e) {
+    e.preventDefault();
+
+    // Get values
+    const principal = parseFloat($("#calc-principal").val());
+    const rate = parseFloat($("#calc-rate").val());
+    const tenor = parseInt($("#calc-tenor").val());
+    const currency = $("#calc-currency").val();
+
+    // Simple calculation (Example logic - adjust as needed)
+    // Assuming Rate is annual percentage and Tenor is in days
+    const grossInterest = principal * (rate / 100) * (tenor / 365);
+    const withholdingTax = grossInterest * 0.15; // Assuming 15% tax
+    const netInterest = grossInterest - withholdingTax;
+
+    // Format as currency
+    const formatCurrency = (num) => {
+      return num.toLocaleString("en-KE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    };
+
+    // Populate Results View
+    $("#res-principal-val").text(principal.toLocaleString());
+    $("#res-rate-val").text(rate);
+    $("#res-tenor-val").text(tenor);
+
+    $("#res-gross").text(`${currency} ${formatCurrency(grossInterest)}`);
+    $("#res-tax").text(`${currency} ${formatCurrency(withholdingTax)}`);
+    $("#res-net").text(`${currency} ${formatCurrency(netInterest)}`);
+
+    // Switch Views
+    $formView.hide();
+    $resultsView.show();
+  });
+
+  // Handle "Calculate Again" Button
+  $backBtn.on("click", function () {
+    $resultsView.hide();
+    $formView.show();
   });
 });
